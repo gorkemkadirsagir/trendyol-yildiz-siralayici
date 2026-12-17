@@ -6,7 +6,7 @@
   let active = false;
   let minCount = 10;
   let timer = null;
-  const data = new WeakMap(); // kart -> {avg, count}
+  const data = new WeakMap();
   const pending = new WeakSet();
 
   // "1,2B" / "1.234" / "(345)" -> sayı
@@ -29,7 +29,6 @@
     let avg = null;
     let count = 0;
 
-    // 1) Yıldız doluluk genişliği (%100 = 5 yıldız)
     const fills = card.querySelectorAll(
       '.rating-score .full, .star-w .full, [class*="rating"] [class*="full"], [class*="Rating"] [class*="full"]'
     );
@@ -41,7 +40,6 @@
       }
     }
 
-    // 2) Metin olarak puan (örn. 4,5)
     if (avg == null) {
       const sc = card.querySelector('[class*="rating-score"], [class*="ratingScore"], [class*="rating-text"]');
       if (sc) {
@@ -50,7 +48,6 @@
       }
     }
 
-    // Yorum sayısı
     const cEl = card.querySelector(
       '.ratingCount, [class*="ratingCount"], [class*="rating-count"], [class*="total-review"], [class*="review-count"]'
     );
@@ -96,7 +93,6 @@
         jobs.push(card);
       }
     }
-    // ürün sayfasından yedek okuma (3'lü paralel)
     let i = 0;
     async function worker() {
       while (i < jobs.length) {
@@ -198,7 +194,6 @@
     });
   }
 
-  // Sonsuz kaydırma / filtre değişimi: yeni kartlar gelince tekrar sırala
   const mo = new MutationObserver((muts) => {
     if (!active) return;
     const relevant = muts.some((m) => {
