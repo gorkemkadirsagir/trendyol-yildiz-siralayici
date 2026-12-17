@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Trendyol Yıldız Sıralayıcı",
+  "version": "1.0.0",
+  "description": "Trendyol'da filtrelenen ürünleri yorum yıldız ortalamasına göre yüksekten düşüğe sıralar.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.trendyol.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
